@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "name": "linkedin-clone",
   "version": "0.1.0",
   "private": true,
@@ -44,26 +43,5 @@
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17"
-=======
-  "name": "backend",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "start":"node server.js",
-    "dev":"nodemon server.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "bcryptjs": "^3.0.2",
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.1",
-    "express": "^5.1.0",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.17.0",
-    "nodemon": "^3.1.10"
->>>>>>> 1ef234bfeccae3c714469ed65547dda8539e2085
   }
 }
