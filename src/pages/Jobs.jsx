@@ -39,22 +39,49 @@ const Jobs = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white p-6">
-      <h2 className="text-4xl font-bold text-center text-blue-700 mb-10">🚀 Top Picks For You</h2>
+    <div className="min-h-screen bg-slate-950 text-slate-100 p-6 md:p-10">
+      <div className="max-w-7xl mx-auto">
+        {/* Header Title */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-3 tracking-tight">
+            🚀 Top Picks For You
+          </h2>
+          <p className="text-slate-400 text-base max-w-xl mx-auto">
+            Explore curated job opportunities matching your skills and start
+            taking your career to the next level.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {jobs.map((job, index) => (
-          <div
-            key={index}
-            className="bg-white p-6 rounded-xl shadow hover:shadow-lg transition-all duration-300 border border-gray-200"
-          >
-            <h3 className="text-xl font-bold text-blue-800 mb-2">{job.title}</h3>
-            <p className="text-sm text-gray-600 mb-3 font-medium">
-              <span className="text-gray-800 font-semibold">Company:</span> {job.company}
-            </p>
-            <p className="text-gray-700 text-sm leading-relaxed">{job.description}</p>
-          </div>
-        ))}
+        {/* Job Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {jobs.map((job, index) => (
+            <div
+              key={index}
+              className="bg-slate-900 border border-slate-800 p-6 rounded-xl shadow-xl hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div>
+                <h3 className="text-xl font-bold text-slate-100 mb-2 hover:text-blue-400 transition-colors">
+                  {job.title}
+                </h3>
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="text-xs font-semibold text-cyan-400 bg-cyan-950/60 border border-cyan-800/50 px-2.5 py-1 rounded-md">
+                    {job.company}
+                  </span>
+                </div>
+                <p className="text-slate-300 text-sm leading-relaxed">
+                  {job.description}
+                </p>
+              </div>
+
+              {/* Action Button Footer */}
+              <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                <button className="w-full bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white font-medium py-2 px-4 rounded-lg border border-blue-500/30 hover:border-transparent transition-all duration-200 text-sm text-center">
+                  Apply Now
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -1,4 +1,3 @@
-// src/components/PostForm.js
 import { useState } from "react";
 import API from "../api";
 
@@ -14,13 +13,19 @@ const PostForm = ({ onPost }) => {
       if (onPost) onPost(res.data); // update parent post list
       setContent("");
     } catch (err) {
-      console.error("Failed to create post:", err?.response?.data || err.message);
+      console.error(
+        "Failed to create post:",
+        err?.response?.data || err.message,
+      );
       alert("Post failed. Please try again.");
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mb-6 bg-white p-4 rounded-lg shadow">
+    <form
+      onSubmit={handleSubmit}
+      className="mb-6 bg-white p-4 rounded-lg shadow"
+    >
       <textarea
         className="w-full border border-gray-300 p-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
         rows="3"

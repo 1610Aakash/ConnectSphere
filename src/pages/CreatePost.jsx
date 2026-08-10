@@ -26,55 +26,71 @@ const CreatePost = () => {
 
   if (!user) {
     return (
-      <div className="p-6 text-center text-lg font-medium min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="p-6 text-center text-lg font-medium min-h-screen flex items-center justify-center bg-slate-950 text-slate-300">
         Please log in to create a post.
       </div>
     );
   }
 
   return (
-    <div className="p-6 min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-white">
+    <div className="p-6 min-h-screen flex items-center justify-center bg-slate-950 text-slate-100">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-xl bg-white p-8 rounded-xl shadow-lg"
+        className="w-full max-w-xl bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-2xl"
       >
-        <h2 className="text-2xl font-bold text-center text-blue-700 mb-6">Create a New Post</h2>
+        <h2 className="text-2xl md:text-3xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-8">
+          Create a New Post
+        </h2>
 
-        {/* User Info */}
-        <div className="mb-6 flex items-center gap-4">
+        {/* User Info Header */}
+        <div className="mb-6 flex items-center gap-4 border-b border-slate-800/80 pb-4">
           <img
             src="/user-image.png"
             alt="User"
-            className="w-12 h-12 rounded-full object-cover"
+            className="w-12 h-12 rounded-full object-cover ring-2 ring-blue-500/40 p-0.5 bg-slate-800"
           />
           <div>
-            <p className="font-semibold text-lg text-gray-800">{user.name}</p>
+            <p className="font-semibold text-base text-slate-200">
+              {user.name}
+            </p>
+            <p className="text-xs text-slate-500">Posting publicly</p>
           </div>
         </div>
 
         {/* Title Field */}
-        <input
-          type="text"
-          className="w-full border border-gray-300 rounded px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-400"
-          placeholder="Post Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
+        <div className="mb-4">
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">
+            Title
+          </label>
+          <input
+            type="text"
+            className="w-full bg-slate-800/60 border border-slate-700/80 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+            placeholder="Give your post a title..."
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
+        </div>
 
         {/* Description Field */}
-        <textarea
-          rows="5"
-          className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
-          placeholder="Write your post description..."
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
+        <div className="mb-6">
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">
+            Content
+          </label>
+          <textarea
+            rows="5"
+            className="w-full bg-slate-800/60 border border-slate-700/80 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+            placeholder="Write your post description..."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
 
+        {/* Submit Button */}
         <button
           type="submit"
-          className="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md text-lg font-medium transition duration-200"
+          className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-lg text-base transition-all duration-200 shadow-lg shadow-blue-600/25 active:scale-95"
         >
-          Post
+          Publish Post
         </button>
       </form>
     </div>
